@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jiayi Zhou – Portfolio</title>
+  <meta name="description" content="Portfolio of Jiayi Zhou – Computer Science student specializing in systems, networking, and secure software.">
+  <meta property="og:title" content="Jiayi Zhou – Portfolio">
+  <meta property="og:description" content="Projects • Resume • Contact">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/preview.png">
+  <link rel="icon" href="/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121831;
+      --muted: #a9b4d0;
+      --text: #eaf0ff;
+      --brand: #6aa6ff;
+      --brand-2: #a1ffce;
+      --danger: #ff6a6a;
+      --ring: 0 0 0 3px rgba(106,166,255,.35);
+      --shadow: 0 10px 30px rgba(3,10,30,.35);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box }
+    html, body { margin:0; padding:0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 80% -10%, #1b2450, transparent),
+                  radial-gradient(900px 600px at 10% 20%, #15345a, transparent),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--brand); text-decoration: none }
+    a:hover { text-decoration: underline }
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+    header {
+      position: sticky; top:0; z-index: 10; backdrop-filter: blur(6px);
+      background: rgba(11,16,32,.55); border-bottom: 1px solid rgba(255,255,255,.06)
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: 14px 0 }
+    .brand { display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.4px }
+    .brand .dot { width:10px; height:10px; border-radius:999px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 0 18px rgba(106,166,255,.9) }
+    .nav ul { list-style:none; display:flex; gap:18px; padding:0; margin:0 }
+    .nav a { padding:8px 12px; border-radius:10px }
+    .nav a:focus { outline: none; box-shadow: var(--ring) }
+    .cta { background: linear-gradient(135deg, var(--brand), #7d9dff); color:#081024; font-weight:700 }
+    .cta:hover { text-decoration:none; transform: translateY(-1px); box-shadow:var(--shadow) }
+
+    .hero { padding: 68px 0 40px }
+    .hero-grid { display:grid; grid-template-columns: 1.25fr .9fr; gap: 36px; align-items:center }
+    .tag { display:inline-flex; align-items:center; gap:8px; font-size:12px; color: var(--muted); background: rgba(255,255,255,.06); padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.08) }
+    h1 { font-size: clamp(30px, 4vw, 44px); line-height:1.15; margin: 14px 0 12px }
+    .lede { font-size: clamp(16px, 2.1vw, 19px); color: var(--muted); max-width: 60ch }
+    .hero-actions { display:flex; gap:12px; margin-top: 18px; flex-wrap:wrap }
+    .btn { display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color:var(--text); font-weight:600 }
+    .btn:hover { background: rgba(255,255,255,.08); text-decoration:none }
+    .btn:focus { outline:none; box-shadow: var(--ring) }
+
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: var(--shadow) }
+    .hero .preview { position:relative; aspect-ratio: 4 / 3; overflow:hidden }
+    .glass { position:absolute; inset:0; background: radial-gradient(600px 320px at 80% 10%, rgba(161,255,206,.25), transparent),
+                                  radial-gradient(600px 320px at 20% 80%, rgba(106,166,255,.2), transparent); }
+    .hero .preview img { width:100%; height:100%; object-fit:cover; filter: saturate(1.05) contrast(1.05) }
+
+    section { padding: 54px 0 }
+    .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom: 22px }
+    .section-head h2 { margin:0; font-size: clamp(22px, 3vw, 28px) }
+    .muted { color: var(--muted) }
+
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap: 16px }
+    .project { grid-column: span 6; display:flex; flex-direction:column; overflow:hidden }
+    .project .thumb { aspect-ratio: 16 / 9; overflow:hidden; border-bottom:1px solid rgba(255,255,255,.06) }
+    .project img { width:100%; height:100%; object-fit:cover; transition: transform .35s ease }
+    .project:hover img { transform: scale(1.03) }
+    .project .body { padding: 14px 16px 16px }
+    .tags { display:flex; gap:8px; flex-wrap: wrap; margin-top: 6px }
+    .chip { font-size:12px; color: var(--muted); background: rgba(255,255,255,.06); padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.08) }
+
+    .skill-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px }
+    .skill { padding: 12px 14px; border-radius: 12px; border: 1px dashed rgba(255,255,255,.18); background: rgba(255,255,255,.03) }
+
+    .resume { display:flex; gap:16px; align-items:center; flex-wrap: wrap }
+    .resume .note { font-size: 14px; color: var(--muted) }
+
+    .contact { display:grid; grid-template-columns: 1.2fr .8fr; gap: 24px }
+    .contact-card { padding: 16px; }
+    .contact a.btn { border-color: rgba(106,166,255,.4) }
+
+    footer { padding: 36px 0 64px; color: var(--muted); text-align:center }
+
+    @media (max-width: 900px){
+      .hero-grid { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; }
+      .project { grid-column: span 12; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> <span>Jiayi Zhou</span></div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#contact" class="cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">CS @ UW–Stout • Systems • Networking • Security</span>
+          <h1>Hello, I’m <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Jiayi Zhou</span>.<br> I build reliable, well‑tested software.</h1>
+          <p class="lede">Computer Science student focused on operating systems, computer networks, and secure development. I enjoy writing clean C/C++ and Java, designing robust shells and tools, and explaining complex topics clearly.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#projects">View Projects</a>
+            <a class="btn" href="#resume">Download Resume</a>
+            <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <div class="card preview" aria-hidden="true">
+          <div class="glass"></div>
+          <img src="preview.png" alt="Screenshot collage of projects" />
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Selected Projects</h2>
+          <p class="muted">Show your <em>best</em> work first. Keep it concise.</p>
+        </div>
+        <div class="grid">
+          <article class="card project" aria-labelledby="p1-title">
+            <div class="thumb">
+              <img src="proj-shell.png" alt="Terminal screenshot of custom shell with pipes & redirection" />
+            </div>
+            <div class="body">
+              <h3 id="p1-title">Unix‑style Shell in C/C++</h3>
+              <p class="muted">Implements pipelines, I/O redirection, history, and job control using <code>fork</code>, <code>execvp</code>, and signals. 250+ tests passing.</p>
+              <div class="tags">
+                <span class="chip">C/C++</span><span class="chip">POSIX</span><span class="chip">Testing</span>
+              </div>
+              <p style="margin-top:10px">
+                <a href="https://github.com/yourname/shell" target="_blank" rel="noopener">Code →</a>
+                &nbsp;·&nbsp;
+                <a href="#" aria-disabled="true" onclick="return false;">Live Demo</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card project" aria-labelledby="p2-title">
+            <div class="thumb">
+              <img src="proj-matrix.png" alt="Chart of speedup from parallel matrix multiply" />
+            </div>
+            <div class="body">
+              <h3 id="p2-title">Parallel Matrix Multiply</h3>
+              <p class="muted">C++ <code>std::thread</code> and Java versions benchmarking performance on Windows & Linux; cache‑friendly tiling and work‑stealing.</p>
+              <div class="tags">
+                <span class="chip">C++</span><span class="chip">Java</span><span class="chip">Concurrency</span>
+              </div>
+              <p style="margin-top:10px">
+                <a href="https://github.com/yourname/parallel-mm" target="_blank" rel="noopener">Code →</a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2>Skills</h2>
+          <p class="muted">Keep it scannable. Recruiters skim.</p>
+        </div>
+        <div class="skill-grid">
+          <div class="skill">Languages: C, C++, Java, Python</div>
+          <div class="skill">Systems: Linux, Bash, Git, Make</div>
+          <div class="skill">Networking: Cisco PT, TCP/IP, VLANs</div>
+          <div class="skill">Security: NIST 800‑53, Threat Modeling</div>
+          <div class="skill">Data: SQL, pandas, matplotlib</div>
+          <div class="skill">Web: HTML, CSS, JS</div>
+          <div class="skill">Tools: VS Code, CLion, IntelliJ</div>
+          <div class="skill">Soft: Teaching, Documentation</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume">
+      <div class="container">
+        <div class="section-head">
+          <h2>Resume</h2>
+          <p class="muted">PDF is ideal; keep it to one page.</p>
+        </div>
+        <div class="card resume" role="group" aria-label="Resume download">
+          <a class="btn" href="resume.pdf" download>⬇️ Download Resume (PDF)</a>
+          <span class="note">Place <code>resume.pdf</code> in the same folder as this page. File name should match the link.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p class="muted">Keep it professional. No phone or home address.</p>
+        </div>
+        <div class="grid">
+          <div class="card contact-card" style="grid-column: span 8">
+            <h3>Get in touch</h3>
+            <p class="muted">Email is best for first contact. I’m open to internships and research opportunities.</p>
+            <div class="hero-actions">
+              <a class="btn" href="mailto:jiayi@example.edu">Email</a>
+              <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+          <aside class="card contact-card" style="grid-column: span 4">
+            <h3>Now</h3>
+            <p class="muted">B.S. Computer Science @ UW–Stout. Interests: OS, networks, security. <br>GPA: 3.X | Eligible to work in the U.S.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="y"></span> Jiayi Zhou. Built with semantic HTML & vanilla CSS. <span class="muted">No trackers.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if(id.length > 1){ e.preventDefault(); document.querySelector(id).scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
